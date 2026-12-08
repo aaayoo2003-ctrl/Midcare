@@ -110,12 +110,7 @@ const EditAppointment = () => {
               <Col md={6}>
                 <FormGroup>
                   <Label>Email</Label>
-                  <Input
-                    type="email"
-                    value={patientEmail}
-                    onChange={(e) => setPatientEmail(e.target.value)}
-                    required
-                  />
+                  <Input type="email" value={patientEmail} readOnly disabled />
                 </FormGroup>
               </Col>
             </Row>
