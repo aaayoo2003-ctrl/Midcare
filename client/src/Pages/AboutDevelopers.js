@@ -55,10 +55,67 @@ const AboutDevelopers = () => {
           <h3>References & Resources</h3>
 
           <ul>
-            <li>React Documentation</li>
-            <li>Reactstrap Documentation</li>
-            <li>MongoDB Documentation</li>
-            <li>Redux Toolkit Documentation</li>
+            <li>
+              React Documentation -{" "}
+              <a href="https://react.dev/" target="_blank" rel="noreferrer">
+                https://react.dev/
+              </a>
+            </li>
+
+            <li>
+              Reactstrap Documentation -{" "}
+              <a
+                href="https://reactstrap.github.io/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                https://reactstrap.github.io/
+              </a>
+            </li>
+
+            <li>
+              MongoDB Documentation -{" "}
+              <a
+                href="https://www.mongodb.com/docs/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                https://www.mongodb.com/docs/
+              </a>
+            </li>
+
+            <li>
+              Redux Toolkit Documentation -{" "}
+              <a
+                href="https://redux-toolkit.js.org/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                https://redux-toolkit.js.org/
+              </a>
+            </li>
+
+            <li>
+              Git Documentation -{" "}
+              <a
+                href="https://git-scm.com/doc"
+                target="_blank"
+                rel="noreferrer"
+              >
+                https://git-scm.com/doc
+              </a>
+            </li>
+
+            <li>
+              GitHub Documentation -{" "}
+              <a
+                href="https://docs.github.com/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                https://docs.github.com/
+              </a>
+            </li>
           </ul>
         </div>
       </Container>
