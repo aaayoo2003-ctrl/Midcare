@@ -1,20 +1,11 @@
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { useDispatch, useSelector } from "react-redux";
 import { registerUser } from "../Features/userSlice";
 import { Link, useNavigate } from "react-router-dom";
-import {
-  Container,
-  Row,
-  Col,
-  Form,
-  FormGroup,
-  Label,
-  Input,
-  Button,
-} from "reactstrap";
+import { Container, Row, Col, Button } from "reactstrap";
 
 const schema = yup.object().shape({
   name: yup.string().required("Name is required"),
@@ -33,7 +24,12 @@ const Register = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const { loading, error, success } = useSelector((state) => state.users);
+  const { loading, error } = useSelector((state) => state.users);
+
+  const [name, setname] = useState("");
+  const [email, setemail] = useState("");
+  const [password, setpassword] = useState("");
+  const [confirmPassword, setconfirmPassword] = useState("");
 
   const {
     register,
@@ -43,18 +39,18 @@ const Register = () => {
     resolver: yupResolver(schema),
   });
 
-  const onSubmit = async (data) => {
-    const result = await dispatch(
-      registerUser({
-        name: data.name,
-        email: data.email,
-        password: data.password,
-      }),
-    );
+  const onSubmit = (data) => {
+    const userData = {
+      name: data.name,
+      email: data.email,
+      password: data.password,
+    };
 
-    if (registerUser.fulfilled.match(result)) {
-      navigate("/login");
-    }
+    dispatch(registerUser(userData)).then((result) => {
+      if (registerUser.fulfilled.match(result)) {
+        navigate("/login");
+      }
+    });
   };
 
   return (
@@ -75,48 +71,60 @@ const Register = () => {
           <h2>Create Account</h2>
           <p>Register to book your medical appointments.</p>
 
-          <Form onSubmit={handleSubmit(onSubmit)}>
-            <FormGroup>
-              <Label>Full Name</Label>
-              <Input
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <div className="form-group">
+              <label>Full Name</label>
+              <input
                 type="text"
+                className="form-control"
                 placeholder="Enter your full name"
-                {...register("name")}
+                {...register("name", {
+                  onChange: (e) => setname(e.target.value),
+                })}
               />
               <small className="error-text">{errors.name?.message}</small>
-            </FormGroup>
+            </div>
 
-            <FormGroup>
-              <Label>Email Address</Label>
-              <Input
+            <div className="form-group">
+              <label>Email Address</label>
+              <input
                 type="email"
+                className="form-control"
                 placeholder="Enter your email"
-                {...register("email")}
+                {...register("email", {
+                  onChange: (e) => setemail(e.target.value),
+                })}
               />
               <small className="error-text">{errors.email?.message}</small>
-            </FormGroup>
+            </div>
 
-            <FormGroup>
-              <Label>Password</Label>
-              <Input
+            <div className="form-group">
+              <label>Password</label>
+              <input
                 type="password"
+                className="form-control"
                 placeholder="Enter password"
-                {...register("password")}
+                {...register("password", {
+                  onChange: (e) => setpassword(e.target.value),
+                })}
               />
               <small className="error-text">{errors.password?.message}</small>
-            </FormGroup>
+            </div>
 
-            <FormGroup>
-              <Label>Confirm Password</Label>
-              <Input
+            <div className="form-group">
+              <label>Confirm Password</label>
+              <input
                 type="password"
+                className="form-control"
                 placeholder="Confirm password"
-                {...register("confirmPassword")}
+                {...register("confirmPassword", {
+                  onChange: (e) => setconfirmPassword(e.target.value),
+                })}
               />
               <small className="error-text">
                 {errors.confirmPassword?.message}
               </small>
-            </FormGroup>
+            </div>
 
             {error && (
               <p className="error-text">
@@ -124,14 +132,10 @@ const Register = () => {
               </p>
             )}
 
-            {success && (
-              <p className="success-text">Registration successful!</p>
-            )}
-
-            <Button color="primary" block disabled={loading}>
+            <Button color="primary" block type="submit" disabled={loading}>
               {loading ? "Registering..." : "Create Account"}
             </Button>
-          </Form>
+          </form>
 
           <p className="auth-link">
             Already have an account? <Link to="/login">Login</Link>

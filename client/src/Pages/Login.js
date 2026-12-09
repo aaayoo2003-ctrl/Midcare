@@ -1,46 +1,29 @@
-import React from "react";
-import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { loginUser } from "../Features/userSlice";
 import { Link, useNavigate } from "react-router-dom";
-import {
-  Container,
-  Row,
-  Col,
-  Form,
-  FormGroup,
-  Label,
-  Input,
-  Button,
-} from "reactstrap";
-
-const schema = yup.object().shape({
-  email: yup.string().email("Invalid email").required("Email is required"),
-  password: yup.string().required("Password is required"),
-});
+import { Container, Row, Col, Button } from "reactstrap";
 
 const Login = () => {
+  const [email, setemail] = useState("");
+  const [password, setpassword] = useState("");
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const { loading, error } = useSelector((state) => state.users);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm({
-    resolver: yupResolver(schema),
-  });
+  const handleLogin = () => {
+    const userData = {
+      email: email,
+      password: password,
+    };
 
-  const onSubmit = async (data) => {
-    const result = await dispatch(loginUser(data));
-
-    if (loginUser.fulfilled.match(result)) {
-      navigate("/");
-    }
+    dispatch(loginUser(userData)).then((result) => {
+      if (loginUser.fulfilled.match(result)) {
+        navigate("/");
+      }
+    });
   };
 
   return (
@@ -61,35 +44,40 @@ const Login = () => {
           <h2>Login</h2>
           <p>Login to continue to MediCare.</p>
 
-          <Form onSubmit={handleSubmit(onSubmit)}>
-            <FormGroup>
-              <Label>Email Address</Label>
-              <Input
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleLogin();
+            }}
+          >
+            <div className="form-group">
+              <label>Email Address</label>
+              <input
                 type="email"
+                className="form-control"
                 placeholder="Enter your email"
-                {...register("email")}
+                onChange={(e) => setemail(e.target.value)}
               />
-              <small className="error-text">{errors.email?.message}</small>
-            </FormGroup>
+            </div>
 
-            <FormGroup>
-              <Label>Password</Label>
-              <Input
+            <div className="form-group">
+              <label>Password</label>
+              <input
                 type="password"
+                className="form-control"
                 placeholder="Enter your password"
-                {...register("password")}
+                onChange={(e) => setpassword(e.target.value)}
               />
-              <small className="error-text">{errors.password?.message}</small>
-            </FormGroup>
+            </div>
 
             {error && (
               <p className="error-text">{error.message || "Login failed"}</p>
             )}
 
-            <Button color="primary" block disabled={loading}>
+            <Button color="primary" block type="submit" disabled={loading}>
               {loading ? "Logging in..." : "Login"}
             </Button>
-          </Form>
+          </form>
 
           <p className="auth-link">
             Don't have an account? <Link to="/register">Register</Link>
