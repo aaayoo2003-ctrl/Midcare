@@ -14,9 +14,12 @@ import {
   Button,
 } from "reactstrap";
 
+// Book Appointment page component
 const BookAppointment = () => {
+  // Get the logged-in user information from Redux
   const user = useSelector((state) => state.users.user);
 
+  // Define states for appointment form data
   const [patientName, setPatientName] = useState(user?.name || "");
   const [patientEmail, setPatientEmail] = useState(user?.email || "");
   const [doctor, setDoctor] = useState("");
@@ -25,9 +28,11 @@ const BookAppointment = () => {
   const [services, setServices] = useState([]);
   const [profilePic, setProfilePic] = useState(null);
 
+  // Initialize Redux dispatch and navigation
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
+  // List of available doctors
   const doctors = [
     "Dr. Fatima (Cardiology)",
     "Dr. Aisha (Dermatology)",
@@ -46,6 +51,7 @@ const BookAppointment = () => {
     }
   };
 
+  // Function to select or remove a service
   const handleServiceChange = (service) => {
     if (services.includes(service)) {
       setServices(services.filter((item) => item !== service));
@@ -54,12 +60,14 @@ const BookAppointment = () => {
     }
   };
 
+  // Function to handle appointment form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     // Prepare appointment data
     const appointmentData = new FormData();
 
+    // Add form data to FormData
     appointmentData.append("patientName", patientName);
     appointmentData.append("patientEmail", patientEmail);
     appointmentData.append("doctor", doctor);
@@ -67,16 +75,20 @@ const BookAppointment = () => {
     appointmentData.append("appointmentType", appointmentType);
     appointmentData.append("services", JSON.stringify(services));
 
+    // Add profile photo if selected
     if (profilePic) {
       appointmentData.append("profilePic", profilePic);
     }
 
     try {
+      // Send appointment data using Redux
       await dispatch(addAppointment(appointmentData)).unwrap();
 
+      // Show success message and navigate to appointments page
       alert("Appointment booked successfully!");
       navigate("/appointments");
     } catch (err) {
+      // Handle booking errors
       console.log("Booking error:", err);
       alert(err?.message || "Something went wrong, please try again.");
     }
@@ -84,6 +96,7 @@ const BookAppointment = () => {
 
   return (
     <div className="appointment-page">
+      {/* Page header */}
       <div className="appointment-header">
         <Container>
           <h2>Book an Appointment</h2>
@@ -91,6 +104,7 @@ const BookAppointment = () => {
         </Container>
       </div>
 
+      {/* Appointment form container */}
       <Container className="appointment-container">
         <div className="appointment-form">
           <Form onSubmit={handleSubmit}>
@@ -135,6 +149,7 @@ const BookAppointment = () => {
               />
             </FormGroup>
 
+            {/* Display selected profile photo */}
             {profilePic && (
               <div className="mb-3">
                 <p>Selected Profile Photo:</p>
@@ -157,6 +172,7 @@ const BookAppointment = () => {
                 <FormGroup>
                   <Label>Select Doctor</Label>
 
+                  {/* Doctor selection dropdown */}
                   <Input
                     type="select"
                     value={doctor}
@@ -178,6 +194,7 @@ const BookAppointment = () => {
                 <FormGroup>
                   <Label>Appointment Date</Label>
 
+                  {/* Appointment date input */}
                   <Input
                     type="date"
                     value={appointmentDate}
@@ -193,6 +210,7 @@ const BookAppointment = () => {
                 <FormGroup>
                   <Label>Appointment Type</Label>
 
+                  {/* Select appointment type using radio buttons */}
                   <FormGroup check>
                     <Input
                       type="radio"
@@ -221,6 +239,7 @@ const BookAppointment = () => {
                 <FormGroup>
                   <Label>Services</Label>
 
+                  {/* Select services using checkboxes */}
                   <FormGroup check>
                     <Input
                       type="checkbox"
@@ -251,6 +270,7 @@ const BookAppointment = () => {
               </Col>
             </Row>
 
+            {/* Submit appointment form */}
             <Button
               color="primary"
               type="submit"
@@ -265,4 +285,5 @@ const BookAppointment = () => {
   );
 };
 
+// Export Book Appointment component
 export default BookAppointment;

@@ -1,7 +1,9 @@
 import { Container, Row, Col } from "reactstrap";
 import { Link } from "react-router-dom";
 
+// Doctors page component
 const Doctors = ({ searchQuery }) => {
+  // Store doctors information
   const doctors = [
     {
       id: 1,
@@ -25,6 +27,7 @@ const Doctors = ({ searchQuery }) => {
     },
   ];
 
+  // Filter doctors by name or specialty
   const filteredDoctors = doctors.filter(
     (doctor) =>
       doctor.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -33,6 +36,7 @@ const Doctors = ({ searchQuery }) => {
 
   return (
     <div className="doctors-page">
+      {/* Page header */}
       <div className="doctors-header">
         <Container>
           <h2>Our Doctors</h2>
@@ -44,8 +48,10 @@ const Doctors = ({ searchQuery }) => {
         </Container>
       </div>
 
+      {/* Doctors list container */}
       <Container className="doctors-container">
         <Row>
+          {/* Display filtered doctors */}
           {filteredDoctors.length > 0 ? (
             filteredDoctors.map((doctor) => (
               <Col md={6} lg={3} key={doctor.id}>
@@ -56,6 +62,7 @@ const Doctors = ({ searchQuery }) => {
                     Specialty: {doctor.specialty}
                   </p>
 
+                  {/* Link to book an appointment */}
                   <Link to="/book-appointment" className="doctor-button">
                     Book Appointment
                   </Link>
@@ -63,6 +70,7 @@ const Doctors = ({ searchQuery }) => {
               </Col>
             ))
           ) : (
+            // Display message when no doctors are found
             <Col>
               <p>No doctors found.</p>
             </Col>
@@ -73,4 +81,5 @@ const Doctors = ({ searchQuery }) => {
   );
 };
 
+// Export Doctors component
 export default Doctors;

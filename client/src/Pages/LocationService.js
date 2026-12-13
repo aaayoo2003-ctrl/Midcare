@@ -2,7 +2,9 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import * as ENV from "../config";
 
+// Location Service component
 const LocationService = () => {
+  // Define states for IP address and geolocation data
   const [ip, setIp] = useState(null);
   const [geoData, setGeoData] = useState(null);
 
@@ -45,6 +47,7 @@ const LocationService = () => {
     }
   }, [ip]);
 
+  // Display IP address and geolocation information
   return (
     <div className="location">
       <h2>Location Services</h2>
@@ -64,4 +67,5 @@ const LocationService = () => {
   );
 };
 
+// Export LocationService component
 export default LocationService;

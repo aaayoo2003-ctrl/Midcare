@@ -16,14 +16,22 @@ import {
   Button,
 } from "reactstrap";
 
+// Edit Appointment page component
 const EditAppointment = () => {
-  const { id } = useParams(); // id الموعد من الرابط
+  // Get the appointment ID from the URL
+  const { id } = useParams();
+
+  // Initialize Redux dispatch and navigation
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
+  // Get appointments from Redux store
   const { appointments } = useSelector((state) => state.appointments);
+
+  // Find the appointment using its ID
   const appointment = appointments.find((a) => a._id === id);
 
+  // Define states for appointment form data
   const [patientName, setPatientName] = useState("");
   const [patientEmail, setPatientEmail] = useState("");
   const [doctor, setDoctor] = useState("");
@@ -31,6 +39,7 @@ const EditAppointment = () => {
   const [appointmentType, setAppointmentType] = useState("In-Person");
   const [services, setServices] = useState([]);
 
+  // List of available doctors
   const doctors = [
     "Dr. Fatima (Cardiology)",
     "Dr. Aisha (Dermatology)",
@@ -38,12 +47,14 @@ const EditAppointment = () => {
     "Dr. Maryam (Dentistry)",
   ];
 
-  // لو فتحت الصفحة بعد refresh والـ store فاضي، نجيب المواعيد من السيرفر
+  // Fetch appointments from the server if the Redux store is empty
+
   useEffect(() => {
     if (appointments.length === 0) dispatch(getAppointments());
   }, [dispatch, appointments.length]);
 
-  // نعبي الفورم بالقيم الحالية للموعد
+  // Fill the form with the current appointment data
+
   useEffect(() => {
     if (appointment) {
       setPatientName(appointment.patientName);
@@ -55,9 +66,11 @@ const EditAppointment = () => {
     }
   }, [appointment]);
 
+  // Function to handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // Prepare the updated appointment data
     const data = {
       patientName,
       patientEmail,
@@ -68,14 +81,17 @@ const EditAppointment = () => {
     };
 
     try {
+      // Send updated appointment data using Redux
       await dispatch(updateAppointment({ id, data })).unwrap();
       alert("Appointment updated successfully!");
       navigate("/appointments");
     } catch (err) {
+      // Handle update errors
       alert(err?.message || "Something went wrong, please try again.");
     }
   };
 
+  // Display loading message while appointment is not available
   if (!appointment) {
     return (
       <Container className="mt-4">
@@ -86,12 +102,15 @@ const EditAppointment = () => {
 
   return (
     <div className="appointment-page">
+      {/* Page header */}
       <div className="appointment-header">
         <Container>
           <h2>Edit Appointment</h2>
           <p>Update the appointment details.</p>
         </Container>
       </div>
+
+      {/* Appointment edit form container */}
       <Container className="appointment-container">
         <div className="appointment-form">
           <Form onSubmit={handleSubmit}>
@@ -99,6 +118,7 @@ const EditAppointment = () => {
               <Col md={6}>
                 <FormGroup>
                   <Label>Patient Name</Label>
+                  {/* Patient name input */}
                   <Input
                     type="text"
                     value={patientName}
@@ -110,6 +130,7 @@ const EditAppointment = () => {
               <Col md={6}>
                 <FormGroup>
                   <Label>Email</Label>
+                  {/* Display patient email as read-only */}
                   <Input type="email" value={patientEmail} readOnly disabled />
                 </FormGroup>
               </Col>
@@ -118,6 +139,7 @@ const EditAppointment = () => {
               <Col md={6}>
                 <FormGroup>
                   <Label>Select Doctor</Label>
+                  {/* Doctor selection dropdown */}
                   <Input
                     type="select"
                     value={doctor}
@@ -136,6 +158,7 @@ const EditAppointment = () => {
               <Col md={6}>
                 <FormGroup>
                   <Label>Appointment Date</Label>
+                  {/* Appointment date input */}
                   <Input
                     type="date"
                     value={appointmentDate}
@@ -149,6 +172,7 @@ const EditAppointment = () => {
               <Col md={6}>
                 <FormGroup>
                   <Label>Appointment Type</Label>
+                  {/* Appointment type selection */}
                   <Input
                     type="select"
                     value={appointmentType}
@@ -163,6 +187,7 @@ const EditAppointment = () => {
               <Col md={6}>
                 <FormGroup>
                   <Label>Service</Label>
+                  {/* Service selection dropdown */}
                   <Input
                     type="select"
                     value={services[0] || ""}
@@ -177,6 +202,8 @@ const EditAppointment = () => {
                 </FormGroup>
               </Col>
             </Row>
+
+            {/* Submit updated appointment details */}
             <Button
               color="primary"
               type="submit"
@@ -191,4 +218,5 @@ const EditAppointment = () => {
   );
 };
 
+// Export Edit Appointment component
 export default EditAppointment;
