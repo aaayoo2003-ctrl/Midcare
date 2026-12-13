@@ -1,6 +1,7 @@
 import { Container, Row, Col } from "reactstrap";
 import { Link } from "react-router-dom";
 
+// Home page component
 const Home = () => {
   return (
     <div className="home-page">
@@ -15,11 +16,13 @@ const Home = () => {
                 Quality healthcare and professional medical services for you and
                 your family.
               </p>
+              {/* Link to the doctors page */}
               <Link to="/doctors" className="home-button">
                 Book with Our Professional Doctors
               </Link>
             </Col>
             <Col md={6} className="hero-image-column">
+              {/* Display the clinic image */}
               <img
                 src="https://images.pexels.com/photos/7108324/pexels-photo-7108324.jpeg?cs=srgb"
                 alt="Modern MediCare Clinic"
@@ -111,7 +114,7 @@ const Home = () => {
         </Container>
       </div>
 
-      {/* Why Choose Us */}
+      {/* Why Choose Us Section */}
       <div className="why-section">
         <Container>
           <h2>Why Choose MediCare?</h2>
@@ -133,6 +136,7 @@ const Home = () => {
             </Col>
           </Row>
 
+          {/* Link to meet the doctors */}
           <Link to="/doctors" className="home-button">
             Meet Our Doctors
           </Link>
@@ -142,4 +146,5 @@ const Home = () => {
   );
 };
 
+// Export Home component
 export default Home;

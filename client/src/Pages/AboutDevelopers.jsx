@@ -1,6 +1,8 @@
 import { Container, Row, Col } from "reactstrap";
 
+// About Developers page component
 const AboutDevelopers = () => {
+  // Store developers information
   const developers = [
     {
       id: 1,
@@ -21,6 +23,7 @@ const AboutDevelopers = () => {
 
   return (
     <div className="about-page">
+      {/* Page header */}
       <div className="about-header">
         <Container>
           <h2>About Developers</h2>
@@ -28,7 +31,9 @@ const AboutDevelopers = () => {
         </Container>
       </div>
 
+      {/* Main content container */}
       <Container className="about-container">
+        {/* Introduction section */}
         <div className="about-intro">
           <h3>Who We Are</h3>
           <p>
@@ -38,9 +43,11 @@ const AboutDevelopers = () => {
           </p>
         </div>
 
+        {/* Development team section */}
         <h3 className="team-title">Our Development Team</h3>
 
         <Row>
+          {/* Display developers using map */}
           {developers.map((developer) => (
             <Col md={4} key={developer.id}>
               <div className="developer-box">
@@ -51,6 +58,7 @@ const AboutDevelopers = () => {
           ))}
         </Row>
 
+        {/* References and resources section */}
         <div className="references-box">
           <h3>References & Resources</h3>
 
@@ -66,4 +74,5 @@ const AboutDevelopers = () => {
   );
 };
 
+// Export About Developers component
 export default AboutDevelopers;
