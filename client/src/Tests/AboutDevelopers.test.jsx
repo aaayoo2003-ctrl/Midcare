@@ -2,7 +2,7 @@
 import "@testing-library/jest-dom";
 import { it, expect, describe } from "vitest";
 import { render, screen } from "@testing-library/react";
-import AboutDevelopers from "../Pages/AboutDevelopers";
+import AboutDevelopers from "../Pages/AboutDevelopers.jsx";
 import React from "react";
 
 // Test cases for AboutDevelopers page
